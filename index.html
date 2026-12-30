@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Лепесток — студия цветов и подарков. Авторские букеты, клубника в шоколаде и мягкие игрушки.">
+  <meta name="theme-color" content="#f8f4ee">
+  <title>Лепесток — цветы и подарки</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="shop.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">Перейти к каталогу</a>
+  <header class="header" id="top">
+    <a class="brand" href="#top" aria-label="Лепесток, на главную"><span class="flower" aria-hidden="true">✿</span><span>Лепесток<small>ЦВЕТЫ И ПОДАРКИ</small></span></a>
+    <nav aria-label="Основное меню">
+      <a href="#catalog" data-show="bouquets">Букеты</a>
+      <a href="#gifts">Подарки</a>
+      <a href="#delivery">Доставка</a>
+    </nav>
+    <button class="cart-button" id="open-cart" type="button" aria-label="Открыть корзину">Корзина <span id="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <picture><img src="assets/hero.webp" alt="Букет роз, георгинов и ранункулюсов в керамической вазе" fetchpriority="high" width="1536" height="1024"></picture>
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> ФЛОРИСТИЧЕСКАЯ СТУДИЯ</p>
+        <h1 id="hero-title">Цветы, чтобы<br><em>сказать главное</em></h1>
+        <p>Авторские букеты и подарки для тех, кого хочется порадовать.</p>
+        <a class="button button-cream" href="#catalog">Выбрать букет <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <h2 id="catalog-title">Каталог</h2>
+        <div class="filters" role="group" aria-label="Категории товаров">
+          <button type="button" data-filter="all" aria-pressed="false">Все</button>
+          <button type="button" data-filter="bouquets" aria-pressed="true">Букеты</button>
+          <button type="button" data-filter="sweets" aria-pressed="false">Сладости</button>
+          <button type="button" data-filter="toys" aria-pressed="false">Игрушки</button>
+        </div>
+      </div>
+      <div class="grid" id="products"></div>
+    </section>
+
+    <section class="gift-section" id="gifts" aria-labelledby="gift-title">
+      <div class="section gift-content">
+        <h2 id="gift-title">К букету <em>и просто так</em></h2>
+        <div class="gift-grid">
+          <a class="gift" href="#catalog" data-show="sweets"><img width="720" height="720" src="assets/strawberries.webp" alt="Клубника в молочном и белом шоколаде в подарочной коробке" loading="lazy"><span>Клубника в шоколаде <b aria-hidden="true">↗</b></span></a>
+          <a class="gift" href="#catalog" data-show="toys"><img width="720" height="720" src="assets/teddy.webp" alt="Кремовый плюшевый мишка с бордовой лентой" loading="lazy"><span>Мягкие игрушки <b aria-hidden="true">↗</b></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section delivery" id="delivery" aria-labelledby="delivery-title">
+      <h2 id="delivery-title">Доставка и уход</h2>
+      <div class="delivery-grid">
+        <article><h3>Доставка по городу</h3><p>В демо можно выбрать доставку или самовывоз. Покажем стоимость до подтверждения заказа.</p></article>
+        <article><h3>Открытка к букету</h3><p>Добавьте своё пожелание при оформлении. Текст появится в итоговом заказе.</p></article>
+        <article><h3>Как сохранить цветы</h3><p>Подрежьте стебли на 1–2 см, меняйте воду каждый день и держите вазу вдали от батареи и прямого солнца.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#top"><span class="flower" aria-hidden="true">✿</span><span>Лепесток<small>ЦВЕТЫ И ПОДАРКИ</small></span></a><p>Демонстрационный магазин</p><a href="#top">Наверх ↑</a></footer>
+
+  <dialog class="detail-dialog" id="detail" aria-labelledby="detail-title">
+    <button type="button" class="close" data-close aria-label="Закрыть карточку">×</button>
+    <div id="detail-body"></div>
+  </dialog>
+  <dialog class="cart-dialog" id="cart" aria-labelledby="cart-title">
+    <div class="cart-head"><h2 id="cart-title">Корзина</h2><button type="button" class="close" data-close aria-label="Закрыть корзину">×</button></div>
+    <div id="cart-body"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
