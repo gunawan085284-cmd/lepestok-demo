@@ -6,8 +6,8 @@
   <meta name="description" content="Лепесток — студия цветов и подарков. Авторские букеты, клубника в шоколаде и мягкие игрушки.">
   <meta name="theme-color" content="#f8f4ee">
   <title>Лепесток — цветы и подарки</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="shop.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=services">
+  <script src="shop.js?v=services" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalog">Перейти к каталогу</a>
@@ -48,7 +48,9 @@
         <label>Сортировка <select id="sort"><option value="">По подборке</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></label>
         <button class="add" type="button" data-filter="saved" aria-pressed="false">♡ Избранное</button>
       </div>
+      <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
       <div class="grid" id="products"></div>
+      <button class="add catalog-more" type="button" id="catalog-more" hidden>Показать ещё</button>
     </section>
 
     <section class="gift-section" id="gifts" aria-labelledby="gift-title">
@@ -87,6 +89,7 @@
       <button type="button" data-panel="profile">Профиль</button>
       <button type="button" data-panel="orders">Заказы</button>
       <button type="button" data-panel="favorites">Избранное</button>
+      <button type="button" data-panel="bonuses">Бонусы</button>
     </div>
     <div id="account-body"></div>
   </dialog>

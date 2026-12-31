@@ -165,3 +165,24 @@ dialog::backdrop { background: #210f16a6; }
   .catalog-tools label { flex: 1 1 135px; }
   .cart-dialog { padding: 18px; }
 }
+
+.catalog-count { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.catalog-more { display: block; margin: 28px auto 0; min-height: 44px; padding-inline: 20px; }
+.catalog-more[hidden] { display: none; }
+.rating { color: var(--wine); font-size: 13px; }
+.product-reviews { margin-block: 15px; padding-block: 10px; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+.product-reviews blockquote { margin: 7px 0; }
+.order-services { display: grid; gap: 12px; margin-block: 13px; }
+.order-services section, .order-chat { padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: #f9f0e9; }
+.order-services h3, .bonus-card h3 { font: 23px/1.1 var(--serif); color: var(--wine); }
+.timeline { list-style: none; padding: 0 0 0 10px; margin: 12px 0; }
+.timeline li { border-left: 1px solid var(--line); padding: 4px 0 4px 14px; color: var(--muted); }
+.timeline li[data-reached=true] { border-color: var(--wine); color: var(--wine); }
+.timeline li[aria-current=step] { font-weight: 700; }
+.messages { display: grid; gap: 8px; max-height: 230px; overflow-y: auto; margin-block: 10px; }
+.messages p { justify-self: start; max-width: 90%; margin: 0; padding: 8px 10px; border-radius: 8px; background: #fffdfa; white-space: pre-wrap; overflow-wrap: anywhere; }
+.messages .my-message { justify-self: end; background: #eed9df; }
+.bonus-card { padding: 17px; border: 1px solid var(--line); border-radius: 7px; background: #f9f0e9; }
+.bonus-card p { margin-top: 8px; }
+.bonus-row { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 8px; border-bottom: 1px solid var(--line); }
+.bonus-row span { color: var(--wine); }
