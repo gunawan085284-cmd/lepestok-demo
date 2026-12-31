@@ -18,7 +18,8 @@
       <a href="#gifts">Подарки</a>
       <a href="#delivery">Доставка</a>
     </nav>
-    <button class="cart-button" id="open-cart" type="button" aria-label="Открыть корзину">Корзина <span id="cart-count">0</span></button>
+    <div class="header-actions"><button class="cart-button" id="open-account" type="button">Кабинет</button>
+    <button class="cart-button" id="open-cart" type="button" aria-label="Открыть корзину">Корзина <span id="cart-count">0</span></button></div>
   </header>
 
   <main>
@@ -41,6 +42,11 @@
           <button type="button" data-filter="sweets" aria-pressed="false">Сладости</button>
           <button type="button" data-filter="toys" aria-pressed="false">Игрушки</button>
         </div>
+      </div>
+      <div class="catalog-tools">
+        <label>Поиск <input id="search" type="search" placeholder="Например, розы"></label>
+        <label>Сортировка <select id="sort"><option value="">По подборке</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></label>
+        <button class="add" type="button" data-filter="saved" aria-pressed="false">♡ Избранное</button>
       </div>
       <div class="grid" id="products"></div>
     </section>
@@ -74,6 +80,15 @@
   <dialog class="cart-dialog" id="cart" aria-labelledby="cart-title">
     <div class="cart-head"><h2 id="cart-title">Корзина</h2><button type="button" class="close" data-close aria-label="Закрыть корзину">×</button></div>
     <div id="cart-body"></div>
+  </dialog>
+  <dialog class="cart-dialog account-dialog" id="account" aria-labelledby="account-title">
+    <div class="cart-head"><h2 id="account-title">Личный кабинет</h2><button class="close" type="button" data-close aria-label="Закрыть кабинет">×</button></div>
+    <div class="filters account-nav" role="group" aria-label="Разделы кабинета">
+      <button type="button" data-panel="profile">Профиль</button>
+      <button type="button" data-panel="orders">Заказы</button>
+      <button type="button" data-panel="favorites">Избранное</button>
+    </div>
+    <div id="account-body"></div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
