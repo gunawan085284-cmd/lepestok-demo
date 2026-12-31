@@ -21,14 +21,13 @@ for (const base of [...products]) {
   collections[base.id].forEach(([name, short, price], index) => {
     products.push({
       id: `${base.id}-${index + 1}`,
-      image: base.id,
       category: base.category,
       name,
       price,
       short,
       description: short + '.',
-      note: base.category === 'sweets' ? 'Содержит молоко. Возможны следы орехов.' : 'На фото представлен пример из этой коллекции.',
-      alt: base.alt
+      note: base.category === 'sweets' ? 'Содержит молоко. Возможны следы орехов.' : '',
+      alt: `${name} — ${short}`
     });
   });
 }
@@ -96,7 +95,7 @@ try {
 }
 
 function productImage(product, lazy = true) {
-  return `<img src="assets/${product.image || product.id}.webp" width="620" height="620" alt="${product.alt}" ${lazy ? 'loading="lazy"' : ''}>`;
+  return `<img src="assets/${product.id}.webp" width="620" height="620" alt="${product.alt}" ${lazy ? 'loading="lazy"' : ''}>`;
 }
 
 function showCategory(nextCategory = category, limit = 12) {
@@ -134,8 +133,7 @@ function showDetails(product) {
       <div class="detail-copy">
         <h2 id="detail-title">${product.name}</h2>
         <p>${product.description}</p>
-        <p class="note">${product.note}</p>
-        ${product.image && product.category === 'sweets' ? '<p class="note">На фото пример из коллекции.</p>' : ''}
+        ${product.note ? `<p class="note">${product.note}</p>` : ''}
         ${productReviews(product.id)}
         <div class="detail-buy">${favoriteButton(product.id)}<span class="price">${rubles.format(product.price)}</span><button class="button" type="button" data-add="${product.id}">В корзину</button></div>
       </div>
