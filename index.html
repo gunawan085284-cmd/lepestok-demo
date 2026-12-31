@@ -6,8 +6,8 @@
   <meta name="description" content="Лепесток — студия цветов и подарков. Авторские букеты, клубника в шоколаде и мягкие игрушки.">
   <meta name="theme-color" content="#f8f4ee">
   <title>Лепесток — цветы и подарки</title>
-  <link rel="stylesheet" href="style.css?v=services">
-  <script src="shop.js?v=product-photos" defer></script>
+  <link rel="stylesheet" href="style.css?v=checkout-2">
+  <script src="shop.js?v=checkout-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalog">Перейти к каталогу</a>
@@ -26,10 +26,27 @@
     <section class="hero" aria-labelledby="hero-title">
       <picture><img src="assets/hero.webp" alt="Букет роз, георгинов и ранункулюсов в керамической вазе" fetchpriority="high" width="1536" height="1024"></picture>
       <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true"></span> ФЛОРИСТИЧЕСКАЯ СТУДИЯ</p>
+        <p class="eyebrow">Флористическая студия</p>
         <h1 id="hero-title">Цветы, чтобы<br><em>сказать главное</em></h1>
-        <p>Авторские букеты и подарки для тех, кого хочется порадовать.</p>
-        <a class="button button-cream" href="#catalog">Выбрать букет <span aria-hidden="true">↗</span></a>
+        <a class="button button-cream" href="#catalog" data-show="bouquets">Выбрать букет <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="occasion-edit" aria-labelledby="occasion-title">
+      <h2 id="occasion-title">По случаю</h2>
+      <div class="occasion-grid">
+        <a href="#catalog" data-show="birthday"><img src="assets/apricot.webp" width="620" height="620" loading="lazy" alt=""><span>День рождения</span></a>
+        <a href="#catalog" data-show="romance"><img src="assets/ruby.webp" width="620" height="620" loading="lazy" alt=""><span>С любовью</span></a>
+        <a href="#catalog" data-show="thanks"><img src="assets/ivory.webp" width="620" height="620" loading="lazy" alt=""><span>В знак благодарности</span></a>
+      </div>
+    </section>
+
+    <section class="studio-pick" aria-labelledby="studio-pick-title">
+      <img src="assets/blush.webp" width="620" height="620" loading="lazy" alt="Розовые садовые розы и ранункулюсы">
+      <div>
+        <p>Выбор студии</p>
+        <h2 id="studio-pick-title">Розовое утро</h2>
+        <button type="button" class="button" data-details="blush">Смотреть букет <span aria-hidden="true">↗</span></button>
       </div>
     </section>
 
@@ -46,6 +63,7 @@
       <div class="catalog-tools">
         <label>Поиск <input id="search" type="search" placeholder="Например, розы"></label>
         <label>Сортировка <select id="sort"><option value="">По подборке</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></label>
+        <label>Бюджет <select id="budget"><option value="">Любой</option><option value="2500">До 2 500 ₽</option><option value="4500">До 4 500 ₽</option><option value="6500">До 6 500 ₽</option></select></label>
         <button class="add" type="button" data-filter="saved" aria-pressed="false">♡ Избранное</button>
       </div>
       <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
@@ -76,8 +94,9 @@
   <footer class="footer"><a class="brand" href="#top"><span class="flower" aria-hidden="true">✿</span><span>Лепесток<small>ЦВЕТЫ И ПОДАРКИ</small></span></a><p>Демонстрационный магазин</p><a href="#top">Наверх ↑</a></footer>
 
   <dialog class="detail-dialog" id="detail" aria-labelledby="detail-title">
-    <button type="button" class="close" data-close aria-label="Закрыть карточку">×</button>
+    <div class="detail-toolbar"><button type="button" class="close" data-close aria-label="Закрыть карточку">×</button></div>
     <div id="detail-body"></div>
+    <div id="detail-actions" class="detail-buy"></div>
   </dialog>
   <dialog class="cart-dialog" id="cart" aria-labelledby="cart-title">
     <div class="cart-head"><h2 id="cart-title">Корзина</h2><button type="button" class="close" data-close aria-label="Закрыть корзину">×</button></div>
